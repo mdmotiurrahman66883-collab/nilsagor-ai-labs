@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilsagor AI Labs</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07111f;color:#f4f8ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;background:#0b192b;
+ border-bottom:1px solid #18324d;
+}
+.logo{font-size:21px;font-weight:bold;color:#42d9ff}
+.logo span{color:white}
+nav a{color:#b9c9db;text-decoration:none;margin-left:18px}
+.hero{
+ text-align:center;padding:65px 18px 45px;
+ background:radial-gradient(ellipse at top,#12436a,#07111f 70%);
+}
+.tag{
+ display:inline-block;padding:8px 14px;border-radius:30px;
+ background:#123451;color:#63dcff;font-size:13px;
+}
+h1{font-size:clamp(32px,6vw,55px);margin:22px 0 12px}
+h1 span{color:#42d9ff}
+.hero p{color:#a9bbd0;line-height:1.7}
+main{max-width:850px;margin:30px auto;padding:0 16px}
+.panel{
+ background:#0e1e32;border:1px solid #203b57;
+ border-radius:20px;padding:25px;
+ box-shadow:0 15px 45px #0005;
+}
+h2{margin-top:0}
+label{display:block;margin:20px 0 9px;color:#d5e6f7}
+textarea,select{
+ width:100%;padding:15px;border-radius:12px;
+ background:#081525;color:white;border:1px solid #294761;
+ font-size:15px;outline:none;
+}
+textarea{height:150px;resize:vertical}
+select{height:48px}
+button{
+ width:100%;margin-top:22px;padding:16px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#00b9e8,#397dff);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{opacity:.9}
+.note{font-size:12px;color:#8299b1;text-align:center;margin-top:15px}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:20px;
+}
+.feature{
+ padding:18px 10px;text-align:center;
+ background:#0e1e32;border:1px solid #203b57;
+ border-radius:14px;color:#c5d9ed;font-size:13px;
+}
+.feature strong{display:block;font-size:23px;margin-bottom:9px}
+footer{text-align:center;padding:35px;color:#7189a3;font-size:13px}
+@media(max-width:550px){
+ nav a{margin-left:8px;font-size:12px}
+ .features{grid-template-columns:1fr}
+ .panel{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Nilsagor <span>AI Labs</span></div>
+ <nav><a href="#studio">Studio</a></nav>
+</header>
+
+<section class="hero">
+ <div class="tag">✨ AI POWERED CARTOON STUDIO</div>
+ <h1>গল্প থেকে <span>কার্টুন ভিডিও</span></h1>
+ <p>তোমার কল্পনার গল্পকে কার্টুন ভিডিওতে রূপ দাও।<br>
+ বাংলা গল্প, চরিত্র ও ভয়েস—সব এক জায়গায়।</p>
+</section>
+
+<main id="studio">
+ <div class="panel">
+  <h2>🎬 AI Cartoon Studio</h2>
+  <p style="color:#91a9c1">তোমার কার্টুন তৈরির তথ্য দাও।</p>
+
+  <label>📖 তোমার গল্প</label>
+  <textarea id="story" placeholder="এখানে তোমার বাংলা গল্প লেখো..."></textarea>
+
+  <label>🎨 কার্টুন স্টাইল</label>
+  <select id="style">
+   <option>বাংলা 2D Cartoon</option>
+   <option>3D Cartoon</option>
+   <option>Anime Style</option>
+  </select>
+
+  <label>🎙️ ভয়েস</label>
+  <select id="voice">
+   <option>বাংলা AI Voice</option>
+   <option>নিজের রেকর্ড করা ভয়েস</option>
+  </select>
+
+  <label>⏱️ ভিডিওর দৈর্ঘ্য</label>
+  <select id="duration">
+   <option>১-৩ মিনিট</option>
+   <option>৫ মিনিট</option>
+   <option>৮-১০ মিনিট</option>
+  </select>
+
+  <button onclick="createVideo()">✨ Create Cartoon Video</button>
+  <p id="result" class="note">তোমার গল্প দিয়ে কার্টুন তৈরির প্রস্তুতি নাও।</p>
+ </div>
+
+ <div class="features">
+  <div class="feature"><strong>📖</strong>বাংলা গল্প</div>
+  <div class="feature"><strong>🎙️</strong>বাংলা ভয়েস</div>
+  <div class="feature"><strong>🎥</strong>কার্টুন ভিডিও</div>
+ </div>
+</main>
+
+<footer>
+ © 2026 Nilsagor Ai Labs · Made with ❤️
+</footer>
+
+<script>
+function createVideo(){
+ const story=document.getElementById("story").value.trim();
+ if(!story){
+  document.getElementById("result").innerText="আগে তোমার গল্প লেখো!";
+  return;
+ }
+ document.getElementById("result").innerText=
+ "গল্প গ্রহণ করা হয়েছে! AI ভিডিও ইঞ্জিন এখনো সংযুক্ত হয়নি।";
+}
+</script>
+</body>
+</html>
