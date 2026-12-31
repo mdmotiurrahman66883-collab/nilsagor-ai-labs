@@ -3,186 +3,115 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nilsagor AI Labs</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071321;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px 5%;background:#0d2036;border-bottom:1px solid #24435f;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:bold;color:#40d9ff}
-nav a{color:#c8d9ea;text-decoration:none;font-size:14px}
-.hero{text-align:center;padding:45px 15px;background:radial-gradient(circle at top,#174b70,#071321 75%)}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:15px 0}
-.hero h1 span{color:#43dcff}
-.hero p{color:#a9bed3;line-height:1.6}
-main{max-width:850px;margin:25px auto;padding:0 14px}
-.panel{background:#10243a;border:1px solid #29445f;padding:22px;border-radius:18px;margin-bottom:20px}
-h2{margin-top:0;font-size:21px}
-label{display:block;margin:17px 0 8px;color:#d8edff}
-input,textarea,select{width:100%;padding:13px;border:1px solid #31516e;border-radius:10px;background:#081827;color:white;font-size:15px}
-textarea{min-height:135px;resize:vertical}
-button{border:0;padding:13px 17px;border-radius:10px;background:linear-gradient(90deg,#00bde9,#386fff);color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:13px}
-button.secondary{background:#243f5b}
-button.danger{background:#8d3043}
-button:active{opacity:.8}
-.full{width:100%}
-.scene{padding:16px;background:#0a1a2b;border:1px solid #31516e;border-radius:12px;margin:13px 0}
-.scene h3{color:#43dcff;margin-top:0}
-.scene textarea{min-height:90px}
-.small{font-size:12px;color:#91a9c1}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1}
-.empty{text-align:center;color:#91a9c1;padding:25px}
-footer{text-align:center;padding:30px;color:#7993ac;font-size:12px}
+body{margin:0;background:#071321;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#0d2036;border-bottom:1px solid #25445f}
+.logo{font-size:23px;font-weight:bold;color:#45d9ff}
+.hero{text-align:center;padding:55px 18px;background:radial-gradient(circle at top,#155078,#071321 75%)}
+.hero h1{font-size:clamp(30px,7vw,48px);margin:15px 0}
+.hero h1 span{color:#45d9ff}
+.hero p{color:#b2c6d9;line-height:1.7}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:#10243a;border:1px solid #29445f;border-radius:20px;padding:23px}
+label{display:block;margin:18px 0 9px}
+textarea,input,select{width:100%;padding:15px;background:#081827;color:white;border:1px solid #31516e;border-radius:11px;font-size:15px}
+textarea{height:175px;resize:vertical}
+button{width:100%;padding:16px;margin-top:20px;border:0;border-radius:12px;background:linear-gradient(90deg,#00bde9,#397dff);color:white;font-size:16px;font-weight:bold}
+.upload{padding:17px;background:#0a1a2b;border:1px dashed #3980aa;border-radius:12px}
+small{color:#91abc4;line-height:1.6}
+#result{margin-top:20px;padding:13px;border-radius:10px;background:#0a1a2b;display:none}
+footer{text-align:center;color:#8099b1;padding:35px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">🌊 Nilsagor AI Labs</div>
- <nav><a href="#studio">STUDIO</a></nav>
+<div class="logo">🌊 Nilsagor AI Labs</div>
 </header>
 
 <section class="hero">
- <div>✨ YOUR STORY, YOUR CARTOON</div>
- <h1>গল্প থেকে <span>কার্টুন</span></h1>
- <p>বাংলা গল্প তৈরি করো, চরিত্র সাজাও এবং দৃশ্য তৈরি করো।</p>
+<div>✨ YOUR STORY, YOUR CARTOON</div>
+<h1>গল্প থেকে <span>কার্টুন ভিডিও</span></h1>
+<p>শুধু Prompt দাও। AI তোমার গল্প অনুযায়ী<br>
+কার্টুন, চরিত্র ও ভয়েস তৈরির কাজ করবে।</p>
 </section>
 
-<main id="studio">
- <section class="panel">
-  <h2>📖 Story Studio</h2>
-  <label>তোমার গল্পের নাম</label>
-  <input id="storyName" placeholder="যেমন: রহিমের জাদুর পাখি">
+<main>
+<div class="card">
+<h2>🎬 Create Your Cartoon</h2>
 
-  <label>তোমার সম্পূর্ণ গল্প</label>
-  <textarea id="story" placeholder="এখানে বাংলা গল্প লেখো..."></textarea>
+<label>তোমার গল্প বা Prompt লেখো</label>
+<textarea id="prompt" placeholder="যেমন: একটি গ্রামের ছোট ছেলের জাদুর পাখি খুঁজে পাওয়ার ১০ মিনিটের বাংলা 2D কার্টুন গল্প তৈরি করো..."></textarea>
 
-  <label>🎨 Cartoon Style</label>
-  <select id="style">
-   <option>বাংলা 2D Cartoon</option>
-   <option>3D Cartoon</option>
-   <option>Anime Cartoon</option>
-  </select>
+<label>🎨 Cartoon Style</label>
+<select id="style">
+<option>বাংলা 2D Cartoon</option>
+<option>3D Cartoon</option>
+<option>Anime Cartoon</option>
+</select>
 
-  <button class="full" onclick="makeScenes()">✨ গল্প থেকে Scene তৈরি করো</button>
-  <p class="small">গল্পটি ফাঁকা অনুচ্ছেদ অনুযায়ী দৃশ্যে ভাগ হবে।</p>
- </section>
+<label>⏱️ ভিডিওর দৈর্ঘ্য</label>
+<select id="duration">
+<option>১-৩ মিনিট</option>
+<option>৫ মিনিট</option>
+<option>৮-১০ মিনিট</option>
+</select>
 
- <section class="panel">
-  <h2>👦 Character Studio</h2>
-  <label>চরিত্রের নাম</label>
-  <input id="charName" placeholder="যেমন: রহিম">
-  <label>চরিত্রের বর্ণনা</label>
-  <input id="charDesc" placeholder="যেমন: ১০ বছরের হাসিখুশি ছেলে">
-  <button onclick="addCharacter()">+ চরিত্র যোগ করো</button>
-  <div id="characters" class="empty">এখনো কোনো চরিত্র যোগ করা হয়নি।</div>
- </section>
+<label>🎙️ Voice System</label>
+<select id="voice">
+<option value="ai">AI Voice (Automatic)</option>
+<option value="own">নিজের Voice ব্যবহার করব</option>
+</select>
 
- <section class="panel">
-  <h2>🎬 Scene Studio</h2>
-  <div id="scenes" class="empty">প্রথমে গল্প লিখে Scene তৈরি করো।</div>
-  <button class="full secondary" onclick="addScene()">+ নতুন Scene যোগ করো</button>
- </section>
+<div id="ownVoice" style="display:none">
+<label>নিজের ভয়েস আপলোড করো</label>
+<div class="upload">
+<input type="file" id="voiceFile" accept="audio/*">
+<small>নিজের রেকর্ড করা অডিও ফাইল নির্বাচন করো।</small>
+</div>
+</div>
 
- <section class="panel">
-  <h2>🤖 Cartoon Prompt</h2>
-  <button class="full" onclick="makePrompt()">Prompt তৈরি করো</button>
-  <textarea id="prompt" placeholder="তোমার Cartoon Prompt এখানে আসবে..."></textarea>
-  <button class="full secondary" onclick="copyPrompt()">📋 Prompt Copy</button>
- </section>
+<button onclick="generate()">✨ Generate Cartoon Video</button>
+
+<div id="result"></div>
+</div>
 </main>
 
-<footer>© 2026 Nilsagor AI Labs · Create Your Imagination</footer>
+<footer>
+© 2026 Nilsagor AI Labs<br>
+Create Your Imagination ❤️
+</footer>
 
 <script>
-let characters=[];
-let sceneCount=0;
+const voice=document.getElementById('voice');
+const ownVoice=document.getElementById('ownVoice');
 
-function addCharacter(){
- const name=document.getElementById('charName').value.trim();
- const desc=document.getElementById('charDesc').value.trim();
- if(!name){alert('চরিত্রের নাম লেখো');return;}
- characters.push({name,desc});
- renderCharacters();
- document.getElementById('charName').value='';
- document.getElementById('charDesc').value='';
-}
+voice.addEventListener('change',()=>{
+ ownVoice.style.display=voice.value==='own'?'block':'none';
+});
 
-function renderCharacters(){
- const box=document.getElementById('characters');
- box.innerHTML='';
- characters.forEach((c,i)=>{
-  const div=document.createElement('div');
-  div.className='scene';
-  const h=document.createElement('h3');
-  h.textContent='👤 '+c.name;
-  const p=document.createElement('p');
-  p.textContent=c.desc||'বর্ণনা দেওয়া হয়নি';
-  const b=document.createElement('button');
-  b.className='danger';
-  b.textContent='মুছে ফেলো';
-  b.onclick=()=>{characters.splice(i,1);renderCharacters()};
-  div.append(h,p,b);
-  box.appendChild(div);
- });
-}
+function generate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const file=document.getElementById('voiceFile').files[0];
+ const result=document.getElementById('result');
 
-function makeScenes(){
- const story=document.getElementById('story').value.trim();
- if(!story){alert('আগে গল্প লেখো');return;}
- const parts=story.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
- const chunks=parts.length?parts:[story];
- document.getElementById('scenes').innerHTML='';
- sceneCount=0;
- chunks.forEach((part)=>createScene(part));
-}
+ if(!prompt){
+  alert('আগে তোমার গল্প বা Prompt লেখো।');
+  return;
+ }
 
-function createScene(value=''){
- sceneCount++;
- const box=document.getElementById('scenes');
- if(box.classList.contains('empty'))box.innerHTML='';
- const div=document.createElement('div');
- div.className='scene';
- const title=document.createElement('h3');
- title.textContent='🎥 Scene '+sceneCount;
- const area=document.createElement('textarea');
- area.value=value;
- area.placeholder='এই দৃশ্যে কী ঘটবে লেখো...';
- const del=document.createElement('button');
- del.className='danger';
- del.textContent='Scene মুছে ফেলো';
- del.onclick=()=>div.remove();
- div.append(title,area,del);
- box.appendChild(div);
-}
+ if(voice.value==='own'&&!file){
+  alert('নিজের ভয়েস ফাইল নির্বাচন করো।');
+  return;
+ }
 
-function addScene(){createScene('');}
-
-function makePrompt(){
- const name=document.getElementById('storyName').value||'বাংলা কার্টুন গল্প';
- const style=document.getElementById('style').value;
- const sceneBoxes=[...document.querySelectorAll('#scenes .scene textarea')];
- const sceneText=sceneBoxes.map((x,i)=>'Scene '+(i+1)+': '+x.value).join('\n');
- const chars=characters.map(c=>c.name+': '+c.desc).join('\n');
- document.getElementById('prompt').value=
- 'Create a '+style+' animated cartoon.\nStory: '+name+
- '\nCharacters:\n'+chars+'\nScenes:\n'+sceneText+
- '\nKeep character appearance consistent in every scene. Use expressive animation and cinematic framing. No background music.';
-}
-
-function copyPrompt(){
- const p=document.getElementById('prompt');
- if(!p.value){alert('আগে Prompt তৈরি করো');return;}
- if(navigator.clipboard){
- navigator.clipboard.writeText(p.value).then(()=>alert('Prompt Copy হয়েছে!')).catch(()=>fallbackCopy(p));
- }else fallbackCopy(p);
-}
-function fallbackCopy(p){
- p.select();
- document.execCommand('copy');
- alert('Prompt Copy হয়েছে!');
+ result.style.display='block';
+ result.textContent=
+ 'তোমার Prompt প্রস্তুত হয়েছে। AI ভিডিও সার্ভার সংযুক্ত হলে এখানে ভিডিও তৈরি শুরু হবে।';
 }
 </script>
 </body>
 </html>
-
